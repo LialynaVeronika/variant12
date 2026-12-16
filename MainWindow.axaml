@@ -2,8 +2,35 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-        mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+        mc:Ignorable="d" d:DesignWidth="600" d:DesignHeight="200"
         x:Class="variant12.MainWindow"
-        Title="variant12">
-    Welcome to Avalonia!
+        Title="Оценка дефицита веса студента">
+
+    <Window.Styles>
+        <StyleInclude Source="avares://variant12/Styles/MyStyles.axaml"/>
+    </Window.Styles>
+    
+
+<Grid RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,*"
+      ColumnDefinitions="*,Auto,Auto,*">
+
+    <Label Grid.Row="0" Grid.Column="1" Content="Фамилия:"/>
+    <TextBox Grid.Row="0" Grid.Column="2" x:Name="InputSurname"/>
+
+    <Label Grid.Row="1" Grid.Column="1" Content="Вес (кг):"/>
+    <TextBox Grid.Row="1" Grid.Column="2" x:Name="InputWeight"/>
+
+    <Label Grid.Row="2" Grid.Column="1" Content="Рост (м):"/>
+    <TextBox Grid.Row="2" Grid.Column="2" x:Name="InputHeight"/>
+
+    <Button Grid.Row="5" Grid.Column="1" Grid.ColumnSpan="2"
+            x:Name="ButtonCalculate"
+            Content="Рассчитать"/>
+
+    <TextBlock Grid.Row="6" Grid.Column="1" Grid.ColumnSpan="2"
+               x:Name="ResultText"
+               Text="Результат:"/>
+
+</Grid>
+
 </Window>
