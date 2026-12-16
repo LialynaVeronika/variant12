@@ -10,11 +10,20 @@
         <StyleInclude Source="avares://variant12/Styles/MyStyles.axaml"/>
     </Window.Styles>
     
-
 <Grid RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,*"
       ColumnDefinitions="*,Auto,Auto,*">
 
-        <StackPanel Grid.Row="3" Grid.Column="1" Grid.ColumnSpan="2">
+    <Label Grid.Row="0" Grid.Column="1" Content="Фамилия:"/>
+    <TextBox Grid.Row="0" Grid.Column="2" x:Name="InputSurname"/>
+
+    <Label Grid.Row="1" Grid.Column="1" Content="Вес (кг):"/>
+    <TextBox Grid.Row="1" Grid.Column="2" x:Name="InputWeight"/>
+
+    <Label Grid.Row="2" Grid.Column="1" Content="Рост (м):"/>
+    <TextBox Grid.Row="2" Grid.Column="2" x:Name="InputHeight"/>
+
+    <StackPanel Grid.Row="3" Grid.Column="1" Grid.ColumnSpan="2">
+
         <TextBlock Text="Выберите расчёт:"/>
         <RadioButton x:Name="RadioBMI"
                      Content="Коэффициент массы тела"
@@ -29,17 +38,9 @@
               x:Name="CheckTargetRange"
               Content="Показать целевой диапазон веса"/>
 
-    <Label Grid.Row="0" Grid.Column="1" Content="Фамилия:"/>
-    <TextBox Grid.Row="0" Grid.Column="2" x:Name="InputSurname"/>
-
-    <Label Grid.Row="1" Grid.Column="1" Content="Вес (кг):"/>
-    <TextBox Grid.Row="1" Grid.Column="2" x:Name="InputWeight"/>
-
-    <Label Grid.Row="2" Grid.Column="1" Content="Рост (м):"/>
-    <TextBox Grid.Row="2" Grid.Column="2" x:Name="InputHeight"/>
-
     <Button Grid.Row="5" Grid.Column="1" Grid.ColumnSpan="2"
             x:Name="ButtonCalculate"
+            Click="ButtonCalculate_Click"
             Content="Рассчитать"/>
 
     <TextBlock Grid.Row="6" Grid.Column="1" Grid.ColumnSpan="2"
