@@ -8,7 +8,7 @@
         d:DesignHeight="400"
         x:Class="variant12.MainWindow"
         Title="Оценка дефицита веса студента"
-        Width="500"
+        Width="550"
         Height="400">
 
     <Window.Styles>
@@ -23,25 +23,42 @@
                     <MenuItem Header="Коэффициент массы тела"
                               StaysOpenOnClick="True"
                               x:Name="RadioBMI"
-                              ToggleType="Radio"/>
+                              ToggleType="Radio"
+                              GroupName="Calculation"/>
 
                     <MenuItem Header="Недостающая масса"
                               StaysOpenOnClick="True"
                               x:Name="RadioDeficit"
-                              ToggleType="Radio"/>
+                              ToggleType="Radio"
+                              GroupName="Calculation"/>
                 </MenuItem>
 
                 <MenuItem Header="Показать целевой диапазон веса"
                           x:Name="CheckTargetRange"
                           ToggleType="CheckBox"
-                          StaysOpenOnClick="True"/>
+                          StaysOpenOnClick="True"
+                          />
             </MenuItem>
 
-            <MenuItem Header="Помощь"/>
+            <MenuItem Header="Настройки">
+                <MenuItem>
+                    <MenuItem.Header>
+                        <CheckBox Content="Скрыть панель"
+                            IsCheckedChanged="CheckBox_IsCheckedChanged"/>
+                        </MenuItem.Header>
+                    </MenuItem>
+                </MenuItem>
+
             <MenuItem Header="О программе"/>
         </Menu>
 
+        <StackPanel x:Name="InstrumentalPanel" Grid.Row="1" Orientation="Horizontal"> 
 
+            <Button Content="Коэфф. массы" Click="Button_Click"/>
+            <Button Content="Недост. масса" Click="Button_Click_1"/> 
+            <Button Content="Диапазон" Click="Button_Click_2"/>
+           
+        </StackPanel>
 
         <Grid Grid.Row="2"
               RowDefinitions="Auto,Auto,Auto,Auto,Auto,*"

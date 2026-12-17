@@ -1,4 +1,5 @@
 using Avalonia.Controls;
+using Avalonia.Interactivity;
 
 namespace variant12
 {
@@ -69,5 +70,30 @@ namespace variant12
             ResultText.Text = result;
         }
 
+        private void Button_Click(object? sender, Avalonia.Interactivity.RoutedEventArgs e)
+        {
+
+            RadioBMI.IsChecked = true;
+            RadioDeficit.IsChecked = false;
+        }
+
+        private void Button_Click_1(object? sender, Avalonia.Interactivity.RoutedEventArgs e)
+        {
+            RadioBMI.IsChecked = false;
+            RadioDeficit.IsChecked = true;
+        }
+
+        private void Button_Click_2(object? sender, Avalonia.Interactivity.RoutedEventArgs e)
+        {
+            CheckTargetRange.IsChecked = !(CheckTargetRange.IsChecked == true);
+        }
+
+        private void CheckBox_IsCheckedChanged(object? sender, RoutedEventArgs e)
+        {
+            if (sender is CheckBox checkBox)
+            {
+                InstrumentalPanel.IsVisible = !(checkBox.IsChecked ?? false);
+            }
+        }
     }
 }
