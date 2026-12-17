@@ -1,52 +1,80 @@
+
 <Window xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-        mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+        mc:Ignorable="d"
+        d:DesignWidth="500"
+        d:DesignHeight="400"
         x:Class="variant12.MainWindow"
-        Title="Оценка дефицита веса студента">
+        Title="Оценка дефицита веса студента"
+        Width="500"
+        Height="400">
 
     <Window.Styles>
         <StyleInclude Source="avares://variant12/Styles/MyStyles.axaml"/>
     </Window.Styles>
-    
-<Grid RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,*"
-      ColumnDefinitions="*,Auto,Auto,*">
 
-    <Label Grid.Row="0" Grid.Column="1" Content="Фамилия:"/>
-    <TextBox Grid.Row="0" Grid.Column="2" x:Name="InputSurname"/>
+    <Grid RowDefinitions="Auto,Auto, *">
 
-    <Label Grid.Row="1" Grid.Column="1" Content="Вес (кг):"/>
-    <TextBox Grid.Row="1" Grid.Column="2" x:Name="InputWeight"/>
+        <Menu Grid.Row="0">
+            <MenuItem Header="Расчет">
+                <MenuItem Header="Выберите расчет">
+                    <MenuItem Header="Коэффициент массы тела"
+                              StaysOpenOnClick="True"
+                              x:Name="RadioBMI"
+                              ToggleType="Radio"/>
 
-    <Label Grid.Row="2" Grid.Column="1" Content="Рост (м):"/>
-    <TextBox Grid.Row="2" Grid.Column="2" x:Name="InputHeight"/>
+                    <MenuItem Header="Недостающая масса"
+                              StaysOpenOnClick="True"
+                              x:Name="RadioDeficit"
+                              ToggleType="Radio"/>
+                </MenuItem>
 
-    <StackPanel Grid.Row="3" Grid.Column="1" Grid.ColumnSpan="2">
+                <MenuItem Header="Показать целевой диапазон веса"
+                          x:Name="CheckTargetRange"
+                          ToggleType="CheckBox"
+                          StaysOpenOnClick="True"/>
+            </MenuItem>
 
-        <TextBlock Text="Выберите расчёт:"/>
-        <RadioButton x:Name="RadioBMI"
-                     Content="Коэффициент массы тела"
-                     GroupName="Calculation"
-                     IsChecked="True"/>
-        <RadioButton x:Name="RadioDeficit"
-                     Content="Недостающая масса"
-                     GroupName="Calculation"/>
-    </StackPanel>
+            <MenuItem Header="Помощь"/>
+            <MenuItem Header="О программе"/>
+        </Menu>
 
-    <CheckBox Grid.Row="4" Grid.Column="1" Grid.ColumnSpan="2"
-              x:Name="CheckTargetRange"
-              Content="Показать целевой диапазон веса"/>
 
-    <Button Grid.Row="5" Grid.Column="1" Grid.ColumnSpan="2"
-            x:Name="ButtonCalculate"
-            Click="ButtonCalculate_Click"
-            Content="Рассчитать"/>
 
-    <TextBlock Grid.Row="6" Grid.Column="1" Grid.ColumnSpan="2"
-               x:Name="ResultText"
-               Text="Результат:"/>
+        <Grid Grid.Row="2"
+              RowDefinitions="Auto,Auto,Auto,Auto,Auto,*"
+              ColumnDefinitions="100,Auto,*">
 
-</Grid>
+            <Label Grid.Row="0" Grid.Column="1"
+                   Content="Фамилия:"/>
+            <TextBox Grid.Row="0" Grid.Column="2"
+                     x:Name="InputSurname"/>
 
+            <Label Grid.Row="1" Grid.Column="1"
+                   Content="Вес (кг):"/>
+            <TextBox Grid.Row="1" Grid.Column="2"
+                     x:Name="InputWeight"/>
+
+            <Label Grid.Row="2" Grid.Column="1"
+                   Content="Рост (м):"/>
+            <TextBox Grid.Row="2" Grid.Column="2"
+                     x:Name="InputHeight"/>
+
+            <Button Grid.Row="3"
+                    Grid.Column="1"
+                    Grid.ColumnSpan="2"
+                    x:Name="ButtonCalculate"
+                    Click="ButtonCalculate_Click"
+                    Content="Рассчитать"/>
+
+            <TextBlock Grid.Row="4"
+                       Grid.Column="1"
+                       Grid.ColumnSpan="2"
+                       x:Name="ResultText"
+                       Text="Результат:"/>
+
+        </Grid>
+    </Grid>
 </Window>

@@ -26,9 +26,9 @@ namespace variant12
                 return;
             }
 
-            if (!double.TryParse(height, out double heightValue) || heightValue <= 0)
+            if (!double.TryParse(height, out double heightValue) || heightValue < 0.1 || heightValue > 2.7)
             {
-                ResultText.Text = "Введите корректный рост!";
+                ResultText.Text = "Введите корректный рост (от 0,1 до 2,7)!";
                 return;
             }
 
@@ -48,7 +48,7 @@ namespace variant12
 
             else if (RadioDeficit.IsChecked == true)
             {
-                double minWeight = 18.5 * heightValue * heightValue;
+                double minWeight = 17 * heightValue * heightValue;
                 double deficit = minWeight - weightValue;
 
                 if (deficit > 0)
@@ -57,9 +57,10 @@ namespace variant12
                     result += "Недостающая масса отсутствует.";
             }
 
+
             if (CheckTargetRange.IsChecked == true)
             {
-                double minWeight = 18.5 * heightValue * heightValue;
+                double minWeight = 17 * heightValue * heightValue;
                 double maxWeight = 24.9 * heightValue * heightValue;
 
                 result += $"\nЦелевой диапазон веса: {minWeight:F2} - {maxWeight:F2} кг.";
