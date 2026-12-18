@@ -4,13 +4,12 @@
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         mc:Ignorable="d"
-        d:DesignWidth="500"
-        d:DesignHeight="400"
+        d:DesignWidth="550"
+        d:DesignHeight="300"
         x:CompileBindings="False"
         x:Class="variant12.MainWindow"
         Title="Оценка дефицита веса студента"
-        Width="550"
-        Height="400">
+        Height="300">
      
     <Window.Styles>
         <StyleInclude Source="avares://variant12/Styles/MyStyles.axaml"/>
@@ -41,9 +40,12 @@
                           ToggleType="CheckBox"
                           StaysOpenOnClick="True"
                           Click="RadioBMI_Click"/>
+
             </MenuItem>
 
             <MenuItem Header="Настройки">
+                <MenuItem Header="Параметры окна"
+                    Click="MenuItem_Click"/>
                 <MenuItem>
                     <MenuItem.Header>
                         <CheckBox Content="Скрыть панель"
@@ -52,7 +54,6 @@
                     </MenuItem>
                 </MenuItem>
 
-            <MenuItem Header="О программе"/>
         </Menu>
 
         <StackPanel x:Name="InstrumentalPanel" Grid.Row="1" Orientation="Horizontal" Margin="7,0,0,0" Spacing="3"> 
@@ -92,10 +93,9 @@
 
             <Button Grid.Row="5"
                 Grid.Column="2"
-                Content="Сохранить результат"
+                Content="Сохраниться и выйти"
                 Click="SaveResult_Click"
-                HorizontalAlignment="Left"
-                />
+                HorizontalAlignment="Left"/>
 
         </Grid>
     </Grid>

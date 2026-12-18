@@ -27,6 +27,9 @@ namespace variant12
         {
             InitializeComponent();
             DataContext = this;
+
+            LoadSettings();
+            ApplySettings();
         }
 
         private void Input_TextChanged(object? sender, TextChangedEventArgs e)
@@ -35,9 +38,7 @@ namespace variant12
             var weight = InputWeight.Text;
             var height = InputHeight.Text;
 
-            if (string.IsNullOrWhiteSpace(surname) ||
-                string.IsNullOrWhiteSpace(weight) ||
-                string.IsNullOrWhiteSpace(height))
+            if (string.IsNullOrWhiteSpace(surname) || string.IsNullOrWhiteSpace(weight) || string.IsNullOrWhiteSpace(height))
             {
                 ResultText = "Пожалуйста, заполните все поля.";
                 return;
@@ -149,6 +150,69 @@ namespace variant12
                 DateTime.Now + "\n" + ResultText + "\n\n");
 
             ResultText += "\n\nРезультат сохранён в файл!";
+
+            Close();
+        }
+
+        private string currentColor = "White";
+        private int currentWidth = 550;
+        private async void MenuItem_Click(object? sender, RoutedEventArgs e)
+        {
+            var settings = new SettingsWindow(currentColor, currentWidth);
+
+            await settings.ShowDialog(this);
+
+            if (settings.IsApplied)
+            {
+                currentColor = settings.ColorValue;
+                currentWidth = settings.WidthValue;
+
+                ApplySettings();
+
+                SaveSettings();
+            }
+        }
+
+private void ApplySettings()
+        {
+            Width = currentWidth;
+
+            if (currentColor == "White")
+                Background = Avalonia.Media.Brushes.White;
+            else if (currentColor == "Yellow")
+                Background = Avalonia.Media.Brushes.LightYellow;
+            else if (currentColor == "LightBlue")
+                Background = Avalonia.Media.Brushes.LightBlue;
+        }
+
+        private void SaveSettings()
+        {
+            using var writer = new StreamWriter("settings.txt", false);
+
+            writer.WriteLine(currentColor);
+            writer.WriteLine(currentWidth);
+        }
+
+        private void LoadSettings()
+        {
+            if (File.Exists("settings.txt"))
+            {
+                string[] lines = File.ReadAllLines("settings.txt");
+
+                if (lines.Length >= 2)
+                {
+                    if (lines[0] == "Yellow" || lines[0] == "White" || lines[0] == "LightBlue")
+                    {
+                        currentColor = lines[0];
+                    }
+
+                    if (int.TryParse(lines[1], out int width))
+                    {
+                        if (width == 550 || width == 700 || width == 850)
+                            currentWidth = width;
+                    }
+                }
+            }
         }
     }
 }

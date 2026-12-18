@@ -1,0 +1,56 @@
+
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="variant12.SettingsWindow"
+        Title="Параметры окна"
+        Width="300"
+        Height="365"
+        WindowStartupLocation="CenterOwner"
+        CanResize="False">
+
+    <StackPanel Margin="15" Spacing="10">
+
+        <TextBlock Text="Цвет фона:"/>
+
+        <RadioButton x:Name="RadioWhite"
+                    Content="Белый"
+                    GroupName="Color"
+                    IsChecked="True"/>
+
+        <RadioButton x:Name="RadioYellow"
+                     Content="Жёлтый"
+                     GroupName="Color"/>
+
+        <RadioButton x:Name="RadioLightBlue"
+                     Content="Голубой"
+                     GroupName="Color"/>
+
+        <TextBlock Text="Ширина главного окна:"/>
+
+        <RadioButton x:Name="RadioSmall"
+                     Content="550"
+                     GroupName="Width"/>
+
+        <RadioButton x:Name="RadioMedium"
+                     Content="700"
+                     GroupName="Width"
+                     IsChecked="True"/>
+
+        <RadioButton x:Name="RadioLarge"
+                     Content="850"
+                     GroupName="Width"/>
+
+        <StackPanel Orientation="Horizontal"
+                    HorizontalAlignment="Center"
+                    Spacing="10">
+
+            <Button Content="Применить"
+                    Click="Button_Click"/>
+
+            <Button Content="Отмена"
+                    Click="Button_Click_1"/>
+
+        </StackPanel>
+
+    </StackPanel>
+</Window>
