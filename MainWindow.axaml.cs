@@ -1,7 +1,9 @@
 
 using Avalonia.Controls;
 using Avalonia.Interactivity;
+using System;
 using System.ComponentModel;
+using System.IO;
 
 namespace variant12
 {
@@ -24,9 +26,7 @@ namespace variant12
         public MainWindow()
         {
             InitializeComponent();
-
             DataContext = this;
-
         }
 
         private void Input_TextChanged(object? sender, TextChangedEventArgs e)
@@ -35,8 +35,9 @@ namespace variant12
             var weight = InputWeight.Text;
             var height = InputHeight.Text;
 
-
-            if (string.IsNullOrWhiteSpace(surname) || string.IsNullOrWhiteSpace(weight) || string.IsNullOrWhiteSpace(height))
+            if (string.IsNullOrWhiteSpace(surname) ||
+                string.IsNullOrWhiteSpace(weight) ||
+                string.IsNullOrWhiteSpace(height))
             {
                 ResultText = "Пожалуйста, заполните все поля.";
                 return;
@@ -48,7 +49,8 @@ namespace variant12
                 return;
             }
 
-            if (!double.TryParse(height, out double heightValue) || heightValue < 0.1 || heightValue > 2.7)
+            if (!double.TryParse(height, out double heightValue) ||
+                heightValue < 0.1 || heightValue > 2.7)
             {
                 ResultText = "Введите корректный рост (от 0,1 до 2,7)!";
                 return;
@@ -70,10 +72,8 @@ namespace variant12
                 else
                     result += "Дефицит веса не обнаружен.";
             }
-
             else if (RadioDeficit.IsChecked == true)
             {
-
                 if (deficit > 0)
                     result += $"Недостающая масса: {deficit:F2} кг.";
                 else
@@ -88,7 +88,7 @@ namespace variant12
             ResultText = result;
         }
 
-        private void Button_Click(object? sender, Avalonia.Interactivity.RoutedEventArgs e)
+        private void Button_Click(object? sender, RoutedEventArgs e)
         {
             RadioBMI.IsChecked = true;
             RadioDeficit.IsChecked = false;
@@ -97,7 +97,7 @@ namespace variant12
             Calculate();
         }
 
-        private void Button_Click_1(object? sender, Avalonia.Interactivity.RoutedEventArgs e)
+        private void Button_Click_1(object? sender, RoutedEventArgs e)
         {
             RadioBMI.IsChecked = false;
             RadioDeficit.IsChecked = true;
@@ -106,7 +106,7 @@ namespace variant12
             Calculate();
         }
 
-        private void Button_Click_2(object? sender, Avalonia.Interactivity.RoutedEventArgs e)
+        private void Button_Click_2(object? sender, RoutedEventArgs e)
         {
             CheckTargetRange.IsChecked = !(CheckTargetRange.IsChecked == true);
 
@@ -129,6 +129,26 @@ namespace variant12
         private void Calculate()
         {
             Input_TextChanged(null, null!);
+        }
+
+        private void SaveResult_Click(object? sender, RoutedEventArgs e)
+        {
+            if (string.IsNullOrWhiteSpace(InputSurname.Text) || string.IsNullOrWhiteSpace(InputWeight.Text) || string.IsNullOrWhiteSpace(InputHeight.Text))
+            {
+                ResultText = "Сначала заполните все поля!";
+                return;
+            }
+
+            if (ResultText.StartsWith("Введите") || ResultText.StartsWith("Пожалуйста"))
+            {
+                ResultText = "Исправьте ошибки перед сохранением!";
+                return;
+            }
+
+            File.AppendAllText("results.txt",
+                DateTime.Now + "\n" + ResultText + "\n\n");
+
+            ResultText += "\n\nРезультат сохранён в файл!";
         }
     }
 }

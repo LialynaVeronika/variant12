@@ -90,6 +90,13 @@
                        Grid.ColumnSpan="2"
                        Text="{Binding ResultText}"/>
 
+            <Button Grid.Row="5"
+                Grid.Column="2"
+                Content="Сохранить результат"
+                Click="SaveResult_Click"
+                HorizontalAlignment="Left"
+                />
+
         </Grid>
     </Grid>
 </Window>
