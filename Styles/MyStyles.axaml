@@ -31,5 +31,21 @@
     <Setter Property="Foreground" Value="White"/>
 </Style>
 
+<Style Selector="ToggleButton:checked:pointerover /template/ ContentPresenter">
+    <Setter Property="Background" Value="#315B85"/>
+</Style>
+
+<Style Selector="ToggleButton:pointerover /template/ ContentPresenter">
+    <Setter Property="Background" Value="#87CEEB"/>
+</Style>
+
+<Style Selector="ToggleButton:pressed /template/ ContentPresenter">
+    <Setter Property="Background" Value="#2A5A8A"/>
+</Style>
+
+<Style Selector="ToggleButton:checked /template/ ContentPresenter">
+    <Setter Property="Background" Value="#315B85"/>
+    <Setter Property="Foreground" Value="White"/>
+</Style>
 
 </Styles>

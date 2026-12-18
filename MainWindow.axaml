@@ -6,11 +6,12 @@
         mc:Ignorable="d"
         d:DesignWidth="500"
         d:DesignHeight="400"
+        x:CompileBindings="False"
         x:Class="variant12.MainWindow"
         Title="Оценка дефицита веса студента"
         Width="550"
         Height="400">
-
+     
     <Window.Styles>
         <StyleInclude Source="avares://variant12/Styles/MyStyles.axaml"/>
     </Window.Styles>
@@ -24,20 +25,22 @@
                               StaysOpenOnClick="True"
                               x:Name="RadioBMI"
                               ToggleType="Radio"
-                              GroupName="Calculation"/>
+                              GroupName="Calculation"
+                              Click="RadioBMI_Click"/>
 
                     <MenuItem Header="Недостающая масса"
                               StaysOpenOnClick="True"
                               x:Name="RadioDeficit"
                               ToggleType="Radio"
-                              GroupName="Calculation"/>
+                              GroupName="Calculation"
+                              Click="RadioBMI_Click"/>
                 </MenuItem>
 
                 <MenuItem Header="Показать целевой диапазон веса"
                           x:Name="CheckTargetRange"
                           ToggleType="CheckBox"
                           StaysOpenOnClick="True"
-                          />
+                          Click="RadioBMI_Click"/>
             </MenuItem>
 
             <MenuItem Header="Настройки">
@@ -52,11 +55,11 @@
             <MenuItem Header="О программе"/>
         </Menu>
 
-        <StackPanel x:Name="InstrumentalPanel" Grid.Row="1" Orientation="Horizontal"> 
+        <StackPanel x:Name="InstrumentalPanel" Grid.Row="1" Orientation="Horizontal" Margin="7,0,0,0" Spacing="3"> 
 
-            <Button Content="Коэфф. массы" Click="Button_Click"/>
-            <Button Content="Недост. масса" Click="Button_Click_1"/> 
-            <Button Content="Диапазон" Click="Button_Click_2"/>
+        <ToggleButton Content="Коэфф. массы" Click="Button_Click" x:Name="Button1"/>
+        <ToggleButton Content="Недост. масса" Click="Button_Click_1" x:Name="Button2"/>
+        <ToggleButton Content="Диапазон" Click="Button_Click_2"/>
            
         </StackPanel>
 
@@ -67,30 +70,25 @@
             <Label Grid.Row="0" Grid.Column="1"
                    Content="Фамилия:"/>
             <TextBox Grid.Row="0" Grid.Column="2"
-                     x:Name="InputSurname"/>
+                     x:Name="InputSurname"
+                     TextChanged="Input_TextChanged"/>
 
             <Label Grid.Row="1" Grid.Column="1"
                    Content="Вес (кг):"/>
             <TextBox Grid.Row="1" Grid.Column="2"
-                     x:Name="InputWeight"/>
+                     x:Name="InputWeight"
+                     TextChanged="Input_TextChanged"/>
 
             <Label Grid.Row="2" Grid.Column="1"
                    Content="Рост (м):"/>
             <TextBox Grid.Row="2" Grid.Column="2"
-                     x:Name="InputHeight"/>
-
-            <Button Grid.Row="3"
-                    Grid.Column="1"
-                    Grid.ColumnSpan="2"
-                    x:Name="ButtonCalculate"
-                    Click="ButtonCalculate_Click"
-                    Content="Рассчитать"/>
+                     x:Name="InputHeight"
+                     TextChanged="Input_TextChanged"/>
 
             <TextBlock Grid.Row="4"
                        Grid.Column="1"
                        Grid.ColumnSpan="2"
-                       x:Name="ResultText"
-                       Text="Результат:"/>
+                       Text="{Binding ResultText}"/>
 
         </Grid>
     </Grid>
