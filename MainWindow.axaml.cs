@@ -1,6 +1,6 @@
-
 using Avalonia.Controls;
 using Avalonia.Interactivity;
+using Avalonia.Media;
 using System;
 using System.ComponentModel;
 using System.IO;
@@ -17,7 +17,8 @@ namespace variant12
             set
             {
                 resultText = value;
-                PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(ResultText)));
+                PropertyChanged?.Invoke(this,
+                    new PropertyChangedEventArgs(nameof(ResultText)));
             }
         }
 
@@ -38,13 +39,16 @@ namespace variant12
             var weight = InputWeight.Text;
             var height = InputHeight.Text;
 
-            if (string.IsNullOrWhiteSpace(surname) || string.IsNullOrWhiteSpace(weight) || string.IsNullOrWhiteSpace(height))
+            if (string.IsNullOrWhiteSpace(surname) ||
+                string.IsNullOrWhiteSpace(weight) ||
+                string.IsNullOrWhiteSpace(height))
             {
                 ResultText = "Пожалуйста, заполните все поля.";
                 return;
             }
 
-            if (!double.TryParse(weight, out double weightValue) || weightValue <= 0)
+            if (!double.TryParse(weight, out double weightValue) ||
+                weightValue <= 0)
             {
                 ResultText = "Введите корректный вес!";
                 return;
@@ -89,41 +93,45 @@ namespace variant12
             ResultText = result;
         }
 
+        // Нажатие первой кнопки панели
         private void Button_Click(object? sender, RoutedEventArgs e)
         {
             RadioBMI.IsChecked = true;
             RadioDeficit.IsChecked = false;
+
+            Button1.IsChecked = true;
             Button2.IsChecked = false;
 
             Calculate();
         }
 
+        // Нажатие второй кнопки панели
         private void Button_Click_1(object? sender, RoutedEventArgs e)
         {
             RadioBMI.IsChecked = false;
             RadioDeficit.IsChecked = true;
+
             Button1.IsChecked = false;
+            Button2.IsChecked = true;
 
             Calculate();
         }
 
+        // Нажатие третьей кнопки панели
         private void Button_Click_2(object? sender, RoutedEventArgs e)
         {
-            CheckTargetRange.IsChecked = !(CheckTargetRange.IsChecked == true);
+            CheckTargetRange.IsChecked = Button3.IsChecked ?? false;
 
             Calculate();
         }
 
-        private void CheckBox_IsCheckedChanged(object? sender, RoutedEventArgs e)
-        {
-            if (sender is CheckBox checkBox)
-            {
-                InstrumentalPanel.IsVisible = (checkBox.IsChecked == false);
-            }
-        }
-
+        // Переключение пунктов меню
         private void RadioBMI_Click(object? sender, RoutedEventArgs e)
         {
+            Button1.IsChecked = RadioBMI.IsChecked;
+            Button2.IsChecked = RadioDeficit.IsChecked;
+            Button3.IsChecked = CheckTargetRange.IsChecked;
+
             Calculate();
         }
 
@@ -132,15 +140,28 @@ namespace variant12
             Input_TextChanged(null, null!);
         }
 
+        // Скрытие панели инструментов
+        private void CheckBox_IsCheckedChanged(object? sender, RoutedEventArgs e)
+        {
+            if (sender is CheckBox checkBox)
+            {
+                InstrumentalPanel.IsVisible = checkBox.IsChecked == false;
+            }
+        }
+
+        // Сохранение результата
         private void SaveResult_Click(object? sender, RoutedEventArgs e)
         {
-            if (string.IsNullOrWhiteSpace(InputSurname.Text) || string.IsNullOrWhiteSpace(InputWeight.Text) || string.IsNullOrWhiteSpace(InputHeight.Text))
+            if (string.IsNullOrWhiteSpace(InputSurname.Text) ||
+                string.IsNullOrWhiteSpace(InputWeight.Text) ||
+                string.IsNullOrWhiteSpace(InputHeight.Text))
             {
                 ResultText = "Сначала заполните все поля!";
                 return;
             }
 
-            if (ResultText.StartsWith("Введите") || ResultText.StartsWith("Пожалуйста"))
+            if (ResultText.StartsWith("Введите") ||
+                ResultText.StartsWith("Пожалуйста"))
             {
                 ResultText = "Исправьте ошибки перед сохранением!";
                 return;
@@ -154,8 +175,10 @@ namespace variant12
             Close();
         }
 
+        // Настройки окна
         private string currentColor = "White";
         private int currentWidth = 550;
+
         private async void MenuItem_Click(object? sender, RoutedEventArgs e)
         {
             var settings = new SettingsWindow(currentColor, currentWidth);
@@ -168,21 +191,20 @@ namespace variant12
                 currentWidth = settings.WidthValue;
 
                 ApplySettings();
-
                 SaveSettings();
             }
         }
 
-private void ApplySettings()
+        private void ApplySettings()
         {
             Width = currentWidth;
 
             if (currentColor == "White")
-                Background = Avalonia.Media.Brushes.White;
+                Background = Brushes.White;
             else if (currentColor == "Yellow")
-                Background = Avalonia.Media.Brushes.LightYellow;
+                Background = Brushes.LightYellow;
             else if (currentColor == "LightBlue")
-                Background = Avalonia.Media.Brushes.LightBlue;
+                Background = Brushes.LightBlue;
         }
 
         private void SaveSettings()
@@ -201,7 +223,9 @@ private void ApplySettings()
 
                 if (lines.Length >= 2)
                 {
-                    if (lines[0] == "Yellow" || lines[0] == "White" || lines[0] == "LightBlue")
+                    if (lines[0] == "Yellow" ||
+                        lines[0] == "White" ||
+                        lines[0] == "LightBlue")
                     {
                         currentColor = lines[0];
                     }

@@ -10,16 +10,18 @@
         x:Class="variant12.MainWindow"
         Title="Оценка дефицита веса студента"
         Height="300">
-     
+
     <Window.Styles>
         <StyleInclude Source="avares://variant12/Styles/MyStyles.axaml"/>
     </Window.Styles>
 
-    <Grid RowDefinitions="Auto,Auto, *">
+    <Grid RowDefinitions="Auto,Auto,*">
 
         <Menu Grid.Row="0">
             <MenuItem Header="Расчет">
+
                 <MenuItem Header="Выберите расчет">
+
                     <MenuItem Header="Коэффициент массы тела"
                               StaysOpenOnClick="True"
                               x:Name="RadioBMI"
@@ -33,6 +35,7 @@
                               ToggleType="Radio"
                               GroupName="Calculation"
                               Click="RadioBMI_Click"/>
+
                 </MenuItem>
 
                 <MenuItem Header="Показать целевой диапазон веса"
@@ -44,45 +47,68 @@
             </MenuItem>
 
             <MenuItem Header="Настройки">
+
                 <MenuItem Header="Параметры окна"
-                    Click="MenuItem_Click"/>
+                          Click="MenuItem_Click"/>
+
                 <MenuItem>
                     <MenuItem.Header>
                         <CheckBox Content="Скрыть панель"
-                            IsCheckedChanged="CheckBox_IsCheckedChanged"/>
-                        </MenuItem.Header>
-                    </MenuItem>
+                                  IsCheckedChanged="CheckBox_IsCheckedChanged"/>
+                    </MenuItem.Header>
                 </MenuItem>
 
+            </MenuItem>
         </Menu>
 
-        <StackPanel x:Name="InstrumentalPanel" Grid.Row="1" Orientation="Horizontal" Margin="7,0,0,0" Spacing="3"> 
+        <StackPanel x:Name="InstrumentalPanel"
+                    Grid.Row="1"
+                    Orientation="Horizontal"
+                    Margin="7,0,0,0"
+                    Spacing="3">
 
-        <ToggleButton Content="Коэфф. массы" Click="Button_Click" x:Name="Button1"/>
-        <ToggleButton Content="Недост. масса" Click="Button_Click_1" x:Name="Button2"/>
-        <ToggleButton Content="Диапазон" Click="Button_Click_2"/>
-           
+            <ToggleButton Content="Коэфф. массы"
+                          Click="Button_Click"
+                          x:Name="Button1"/>
+
+            <ToggleButton Content="Недост. масса"
+                          Click="Button_Click_1"
+                          x:Name="Button2"/>
+
+            <ToggleButton Content="Диапазон"
+                          Click="Button_Click_2"
+                          x:Name="Button3"/>
+
         </StackPanel>
 
         <Grid Grid.Row="2"
               RowDefinitions="Auto,Auto,Auto,Auto,Auto,*"
               ColumnDefinitions="100,Auto,*">
 
-            <Label Grid.Row="0" Grid.Column="1"
+            <Label Grid.Row="0"
+                   Grid.Column="1"
                    Content="Фамилия:"/>
-            <TextBox Grid.Row="0" Grid.Column="2"
+
+            <TextBox Grid.Row="0"
+                     Grid.Column="2"
                      x:Name="InputSurname"
                      TextChanged="Input_TextChanged"/>
 
-            <Label Grid.Row="1" Grid.Column="1"
+            <Label Grid.Row="1"
+                   Grid.Column="1"
                    Content="Вес (кг):"/>
-            <TextBox Grid.Row="1" Grid.Column="2"
+
+            <TextBox Grid.Row="1"
+                     Grid.Column="2"
                      x:Name="InputWeight"
                      TextChanged="Input_TextChanged"/>
 
-            <Label Grid.Row="2" Grid.Column="1"
+            <Label Grid.Row="2"
+                   Grid.Column="1"
                    Content="Рост (м):"/>
-            <TextBox Grid.Row="2" Grid.Column="2"
+
+            <TextBox Grid.Row="2"
+                     Grid.Column="2"
                      x:Name="InputHeight"
                      TextChanged="Input_TextChanged"/>
 
@@ -92,10 +118,10 @@
                        Text="{Binding ResultText}"/>
 
             <Button Grid.Row="5"
-                Grid.Column="2"
-                Content="Сохраниться и выйти"
-                Click="SaveResult_Click"
-                HorizontalAlignment="Left"/>
+                    Grid.Column="2"
+                    Content="Сохраниться и выйти"
+                    Click="SaveResult_Click"
+                    HorizontalAlignment="Left"/>
 
         </Grid>
     </Grid>
