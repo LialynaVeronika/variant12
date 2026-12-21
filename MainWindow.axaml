@@ -27,14 +27,16 @@
                               x:Name="RadioBMI"
                               ToggleType="Radio"
                               GroupName="Calculation"
-                              Click="RadioBMI_Click"/>
+                              IsChecked="{Binding IsChecked, ElementName=Button1, Mode=TwoWay}"
+                              Click="Calculate_Click"/>
 
                     <MenuItem Header="Недостающая масса"
                               StaysOpenOnClick="True"
                               x:Name="RadioDeficit"
                               ToggleType="Radio"
                               GroupName="Calculation"
-                              Click="RadioBMI_Click"/>
+                              IsChecked="{Binding IsChecked, ElementName=Button2, Mode=TwoWay}"
+                              Click="Calculate_Click"/>
 
                 </MenuItem>
 
@@ -42,7 +44,8 @@
                           x:Name="CheckTargetRange"
                           ToggleType="CheckBox"
                           StaysOpenOnClick="True"
-                          Click="RadioBMI_Click"/>
+                          IsChecked="{Binding IsChecked, ElementName=Button3, Mode=TwoWay}"
+                          Click="Calculate_Click"/>
 
             </MenuItem>
 
@@ -68,16 +71,19 @@
                     Spacing="3">
 
             <ToggleButton Content="Коэфф. массы"
-                          Click="Button_Click"
-                          x:Name="Button1"/>
+                          x:Name="Button1"
+                          IsChecked="{Binding IsChecked, ElementName=RadioBMI, Mode=TwoWay}"
+                          Click="Calculate_Click"/>
 
             <ToggleButton Content="Недост. масса"
-                          Click="Button_Click_1"
-                          x:Name="Button2"/>
+                          x:Name="Button2"
+                          IsChecked="{Binding IsChecked, ElementName=RadioDeficit, Mode=TwoWay}"
+                          Click="Calculate_Click"/>
 
             <ToggleButton Content="Диапазон"
-                          Click="Button_Click_2"
-                          x:Name="Button3"/>
+                          x:Name="Button3"
+                          IsChecked="{Binding IsChecked, ElementName=CheckTargetRange, Mode=TwoWay}"
+                          Click="Calculate_Click"/>
 
         </StackPanel>
 
@@ -91,8 +97,7 @@
 
             <TextBox Grid.Row="0"
                      Grid.Column="2"
-                     x:Name="InputSurname"
-                     TextChanged="Input_TextChanged"/>
+                     x:Name="InputSurname"/>
 
             <Label Grid.Row="1"
                    Grid.Column="1"
@@ -100,8 +105,7 @@
 
             <TextBox Grid.Row="1"
                      Grid.Column="2"
-                     x:Name="InputWeight"
-                     TextChanged="Input_TextChanged"/>
+                     x:Name="InputWeight"/>
 
             <Label Grid.Row="2"
                    Grid.Column="1"
@@ -109,13 +113,13 @@
 
             <TextBox Grid.Row="2"
                      Grid.Column="2"
-                     x:Name="InputHeight"
-                     TextChanged="Input_TextChanged"/>
+                     x:Name="InputHeight"/>
 
             <TextBlock Grid.Row="4"
                        Grid.Column="1"
                        Grid.ColumnSpan="2"
-                       Text="{Binding ResultText}"/>
+                       x:Name="ResultBlock"
+                       Text="Результат:"/>
 
             <Button Grid.Row="5"
                     Grid.Column="2"

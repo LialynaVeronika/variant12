@@ -1,39 +1,26 @@
+
 using Avalonia.Controls;
 using Avalonia.Interactivity;
 using Avalonia.Media;
 using System;
-using System.ComponentModel;
 using System.IO;
 
 namespace variant12
 {
-    public partial class MainWindow : Window, INotifyPropertyChanged
+    public partial class MainWindow : Window
     {
-        private string resultText = "Результат:";
-
-        public string ResultText
-        {
-            get => resultText;
-            set
-            {
-                resultText = value;
-                PropertyChanged?.Invoke(this,
-                    new PropertyChangedEventArgs(nameof(ResultText)));
-            }
-        }
-
-        public new event PropertyChangedEventHandler? PropertyChanged;
+        private string ResultText = "Результат:";
 
         public MainWindow()
         {
             InitializeComponent();
-            DataContext = this;
 
             LoadSettings();
             ApplySettings();
         }
 
-        private void Input_TextChanged(object? sender, TextChangedEventArgs e)
+        // Расчет по выбранному пункту меню или кнопке панели
+        private void Calculate_Click(object? sender, RoutedEventArgs e)
         {
             var surname = InputSurname.Text;
             var weight = InputWeight.Text;
@@ -44,6 +31,7 @@ namespace variant12
                 string.IsNullOrWhiteSpace(height))
             {
                 ResultText = "Пожалуйста, заполните все поля.";
+                ResultBlock.Text = ResultText;
                 return;
             }
 
@@ -51,6 +39,7 @@ namespace variant12
                 weightValue <= 0)
             {
                 ResultText = "Введите корректный вес!";
+                ResultBlock.Text = ResultText;
                 return;
             }
 
@@ -58,6 +47,7 @@ namespace variant12
                 heightValue < 0.1 || heightValue > 2.7)
             {
                 ResultText = "Введите корректный рост (от 0,1 до 2,7)!";
+                ResultBlock.Text = ResultText;
                 return;
             }
 
@@ -84,6 +74,10 @@ namespace variant12
                 else
                     result += "Недостающая масса отсутствует.";
             }
+            else
+            {
+                result = "Выберите расчет.";
+            }
 
             if (CheckTargetRange.IsChecked == true)
             {
@@ -91,53 +85,7 @@ namespace variant12
             }
 
             ResultText = result;
-        }
-
-        // Нажатие первой кнопки панели
-        private void Button_Click(object? sender, RoutedEventArgs e)
-        {
-            RadioBMI.IsChecked = true;
-            RadioDeficit.IsChecked = false;
-
-            Button1.IsChecked = true;
-            Button2.IsChecked = false;
-
-            Calculate();
-        }
-
-        // Нажатие второй кнопки панели
-        private void Button_Click_1(object? sender, RoutedEventArgs e)
-        {
-            RadioBMI.IsChecked = false;
-            RadioDeficit.IsChecked = true;
-
-            Button1.IsChecked = false;
-            Button2.IsChecked = true;
-
-            Calculate();
-        }
-
-        // Нажатие третьей кнопки панели
-        private void Button_Click_2(object? sender, RoutedEventArgs e)
-        {
-            CheckTargetRange.IsChecked = Button3.IsChecked ?? false;
-
-            Calculate();
-        }
-
-        // Переключение пунктов меню
-        private void RadioBMI_Click(object? sender, RoutedEventArgs e)
-        {
-            Button1.IsChecked = RadioBMI.IsChecked;
-            Button2.IsChecked = RadioDeficit.IsChecked;
-            Button3.IsChecked = CheckTargetRange.IsChecked;
-
-            Calculate();
-        }
-
-        private void Calculate()
-        {
-            Input_TextChanged(null, null!);
+            ResultBlock.Text = ResultText;
         }
 
         // Скрытие панели инструментов
@@ -157,13 +105,17 @@ namespace variant12
                 string.IsNullOrWhiteSpace(InputHeight.Text))
             {
                 ResultText = "Сначала заполните все поля!";
+                ResultBlock.Text = ResultText;
                 return;
             }
 
             if (ResultText.StartsWith("Введите") ||
-                ResultText.StartsWith("Пожалуйста"))
+                ResultText.StartsWith("Пожалуйста") ||
+                ResultText == "Результат:" ||
+                ResultText == "Выберите расчет.")
             {
                 ResultText = "Исправьте ошибки перед сохранением!";
+                ResultBlock.Text = ResultText;
                 return;
             }
 
@@ -171,6 +123,7 @@ namespace variant12
                 DateTime.Now + "\n" + ResultText + "\n\n");
 
             ResultText += "\n\nРезультат сохранён в файл!";
+            ResultBlock.Text = ResultText;
 
             Close();
         }
