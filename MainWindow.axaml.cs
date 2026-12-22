@@ -114,7 +114,7 @@ namespace variant12
                 ResultText == "Результат:" ||
                 ResultText == "Выберите расчет.")
             {
-                ResultText = "Исправьте ошибки перед сохранением!";
+                ResultText = "Исправьте ошибки перед сохранением или выберите расчет!";
                 ResultBlock.Text = ResultText;
                 return;
             }
